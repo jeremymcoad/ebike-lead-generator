@@ -3,140 +3,461 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Find Your Perfect Ride | Electrified eBikes</title>
-  <meta name="description" content="Answer 8 quick questions to find the eBike that fits you, then book a free test ride.">
+  <title>Electrified eBikes | Electric Bikes Tampa Bay</title>
+  <meta name="description" content="Tampa Bay's largest eBike selection. Answer 8 quick questions to find the eBike that fits you, then book a free test ride in St. Petersburg or Clearwater.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- landing.css mirrors the dealer homepage; styles.css is the bike matcher (quiz, results, scheduler) -->
+  <link rel="stylesheet" href="css/landing.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" id="brand-link" href="#">
-      <span class="brand-bolt" aria-hidden="true">⚡</span>
-      <span id="dealer-name">Electrified eBikes</span>
-    </a>
+  <a class="skip-link" href="#landing">Skip to content</a>
+
+  <!-- ============================================================
+       Dealer landing page (mirrors electrifiedebikes.com homepage).
+       Images and links point at the live store.
+       ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      </button>
+      <a class="logo" href="https://www.electrifiedebikes.com/">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/electric-bikes-tampa-bay-florida-stores.png?width=500" alt="Electrified eBikes" width="250" height="45">
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="#" class="active">Home</a>
+        <a href="https://www.electrifiedebikes.com/collections/all" class="has-caret">eBikes</a>
+        <a href="https://www.electrifiedebikes.com/collections/golf-carts">Golf Carts</a>
+        <a href="https://www.electrifiedebikes.com/pages/why-electrified" class="has-caret">Why Us</a>
+        <a href="https://www.electrifiedebikes.com/pages/services">Services</a>
+        <a href="https://www.electrifiedebikes.com/pages/financing">Financing</a>
+        <a href="https://www.electrifiedebikes.com/blogs/news">Blog</a>
+        <a href="https://www.electrifiedebikes.com/collections/all" class="pill-yellow">Get Your E-Bike Today!</a>
+      </nav>
+      <div class="header-icons">
+        <a class="icon-btn" href="https://www.electrifiedebikes.com/search" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <a class="icon-btn" href="https://www.electrifiedebikes.com/account" aria-label="Account">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </a>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <!-- 1. Landing animation + call to action -->
-    <section id="view-hero" class="view hero active" aria-labelledby="hero-title">
-      <div class="scene" aria-hidden="true">
-        <div class="sun"></div>
-        <div class="layer clouds"></div>
-        <div class="layer hills-far"></div>
-        <div class="layer hills-near"></div>
-        <div class="road"><div class="road-lines"></div></div>
-        <div class="rider-wrap" id="rider-wrap">
-          <div class="speed-lines"><span></span><span></span><span></span></div>
-          <div id="rider"></div>
+  <main id="landing">
+    <!-- Slideshow -->
+    <section class="slideshow" aria-roledescription="carousel" aria-label="Featured">
+      <div class="slides" id="slides">
+        <div class="slide active" style="--img:url('https://www.electrifiedebikes.com/cdn/shop/files/super-73-black-friday-sale-tampa-bay.jpg?width=2000')">
+          <div class="slide-copy">
+            <h2>Unwrap Your Next Adventure</h2>
+            <p>Our biggest Holiday Sale is officially live. Score massive savings across all Super73, Emojo, and Mokwheel models plus, <strong>get a free extra battery</strong> with any Velotric or Himiway e-bike purchase.</p>
+            <a class="btn" href="https://www.electrifiedebikes.com/pages/schedule-an-appointment">Claim Your Holiday Deal</a>
+          </div>
+        </div>
+        <div class="slide" style="--img:url('https://www.electrifiedebikes.com/cdn/shop/files/Velotric_E-Bikes_on_Tampa_Waterfront.png?width=2000')">
+          <div class="slide-copy">
+            <h2>Freedom Folds Into Every Ride.</h2>
+            <p>Experience the versatility of the Velotric Fold 1 Plus. Enjoy powerful everyday riding, then fold it down for easy storage, transport, and more freedom wherever life takes you.</p>
+            <a class="btn" href="https://www.electrifiedebikes.com/collections/compact">See More Compact Ebikes</a>
+          </div>
+        </div>
+        <div class="slide" style="--img:url('https://www.electrifiedebikes.com/cdn/shop/files/himiway-electric-bikes-st-pete-clearwater-florida.jpg?width=2000')">
+          <div class="slide-copy">
+            <h2>Ride Comfortably, Explore Happily</h2>
+            <p>A park trail, a sunset ride, or a calm outing with your partner or pet. It's not about speed—it's about feeling ease, connection, and the gentle thrill of moving at your own pace.</p>
+            <a class="btn" href="https://www.electrifiedebikes.com/collections/off-road">Off-Road Bikes</a>
+          </div>
+        </div>
+        <div class="slide" style="--img:url('https://www.electrifiedebikes.com/cdn/shop/files/velotric-keep-coasting.webp?width=2000')">
+          <div class="slide-copy">
+            <h2>Discover Florida on a Velotric E-Bike</h2>
+            <p>Cruise sunny coastal paths, breezy beach streets, and vibrant downtown lanes in pure comfort. With sleek styling, smooth power, and long range, every journey across Tampa Bay feels effortless.</p>
+            <a class="btn" href="https://www.electrifiedebikes.com/pages/velotric-electric-bikes-tampa-bay">Find Your New Velotric E-Bike</a>
+          </div>
+        </div>
+        <div class="slide" style="--img:url('https://www.electrifiedebikes.com/cdn/shop/files/revibikes-store-tampa-florida.jpg?width=2000')">
+          <div class="slide-copy">
+            <h2>Schedule a Free Test Ride</h2>
+            <p>Feel the electric boost before you choose. Stop by our St. Pete or Clearwater showroom, hop on your favorite ride, and experience the smooth handling, comfort, and fun on the open trail today.</p>
+            <button class="btn" data-open-matcher>Book Your Test Ride Now</button>
+          </div>
         </div>
       </div>
-      <div class="hero-copy">
-        <h1 id="hero-title">Your next ride is <span class="hl">electric</span>.</h1>
-        <p>Answer 8 quick questions and we'll match you with the right eBike, then get you on it for a free test ride.</p>
-        <button class="cta" id="start-btn">
-          Click here to find your perfect ride
-          <span class="cta-arrow" aria-hidden="true">→</span>
-        </button>
+      <div class="slide-controls">
+        <button class="icon-btn" id="slide-prev" aria-label="Previous slide">‹</button>
+        <div class="dots" id="slide-dots"></div>
+        <button class="icon-btn" id="slide-next" aria-label="Next slide">›</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button class="icon-btn" id="slide-pause" aria-label="Pause slideshow">❚❚</button>
       </div>
     </section>
 
-    <!-- 2. Questionnaire -->
-    <section id="view-quiz" class="view quiz" aria-live="polite">
-      <div class="quiz-inner">
-        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="progress-bar" id="progress-bar"></div>
-        </div>
-        <div class="quiz-meta">
-          <button class="link-btn" id="back-btn">← Back</button>
-          <span id="step-label"></span>
-        </div>
-        <div id="question" class="question"></div>
+    <!-- Brand marquee -->
+    <section class="marquee" aria-label="Brands we carry">
+      <div class="marquee-track">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/eeb-hp-iogo-Heybike-2.png" alt="Heybike">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/eeb-hp-iogo-Velotric.svg" alt="Velotric">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/eeb-hp-iogo-Himiway.svg" alt="Himiway">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/eeb-hp-iogo-Hiboy.svg" alt="Hiboy">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/EMOJO_Logo.png" alt="Emojo">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/LECTRIC_Logo.png" alt="Lectric">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/eeb-hp-iogo-Heybike-2.png" alt="" aria-hidden="true">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/eeb-hp-iogo-Velotric.svg" alt="" aria-hidden="true">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/eeb-hp-iogo-Himiway.svg" alt="" aria-hidden="true">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/eeb-hp-iogo-Hiboy.svg" alt="" aria-hidden="true">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/EMOJO_Logo.png" alt="" aria-hidden="true">
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/LECTRIC_Logo.png" alt="" aria-hidden="true">
+      </div>
+    </section>
+    <div class="band">Shop Our Favorite Brands</div>
+
+    <!-- Electric Bikes Tampa Bay -->
+    <section class="section page-width">
+      <h2 class="section-title">Electric Bikes Tampa Bay</h2>
+      <div class="cards-3">
+        <a class="card" href="https://www.electrifiedebikes.com/pages/contact">
+          <img src="https://www.electrifiedebikes.com/cdn/shop/files/Electrified-Ebike-Location_2.png?width=800" alt="Map of St. Petersburg and Clearwater stores" loading="lazy">
+          <div class="card-body"><h3>Two Convenient Locations</h3><p>St. Petersburg | Clearwater</p><span class="arrow-link">Visit Us</span></div>
+        </a>
+        <a class="card" href="https://www.electrifiedebikes.com/pages/contact">
+          <img src="https://www.electrifiedebikes.com/cdn/shop/files/Electrified-Shroom-ebike_2.png?width=800" alt="Largest e-bike selection in the nation" loading="lazy">
+          <div class="card-body"><h3>The Largest E-Bike Selection in The Nation</h3><p>St. Petersburg and Clearwater, Florida</p><span class="arrow-link">Visit Us</span></div>
+        </a>
+        <a class="card" href="https://www.electrifiedebikes.com/pages/community">
+          <img src="https://www.electrifiedebikes.com/cdn/shop/files/Electridied-Ebike-Events-Community_4.png?width=800" alt="Community events" loading="lazy">
+          <div class="card-body"><h3>Community Involvement</h3><p>Proud to Support the Community We Ride In.</p><span class="arrow-link">Learn More</span></div>
+        </a>
       </div>
     </section>
 
-    <!-- 3. Match + scheduler -->
-    <section id="view-results" class="view results">
-      <div class="results-inner">
-        <p class="eyebrow">Your perfect ride</p>
-        <article class="match" id="match"></article>
+    <!-- Ready to Experience -->
+    <section class="section rich-text">
+      <h2>Ready to Experience an E-bike ?</h2>
+      <p>Book an appointment at either of our Tampa Bay locations to speak with our experts about sales, financing options, or bike service. If you are looking to take a bike for a spin, schedule your visit at our St. Petersburg location positioned right next to the Pinellas Trail, it's the ultimate destination for a smooth, scenic test ride. Select your preferred store below and pick a time that works best for you!</p>
+      <div class="btn-row">
+        <a class="btn" href="https://www.electrifiedebikes.com/pages/schedule-an-appointment">Book a Sale Appointment</a>
+        <a class="btn" href="https://www.electrifiedebikes.com/pages/schedule-a-service-appointment">Schedule a Service Appointment</a>
+        <button class="btn" data-open-matcher>Book a Test Ride</button>
+        <a class="btn" href="sms:+18884558330">Live Chat</a>
+        <a class="btn" href="tel:727-238-0819">Call now!</a>
+      </div>
+    </section>
 
-        <div class="alts">
-          <h3>Also worth a look</h3>
-          <div class="alt-list" id="alt-list"></div>
+    <!-- Riders' Hot Picks -->
+    <section class="section page-width white">
+      <h2 class="section-title">Riders' Hot Picks</h2>
+      <div class="products">
+        <a class="product" href="https://www.electrifiedebikes.com/products/velotric-nomad-2-electric">
+          <img src="https://www.electrifiedebikes.com/cdn/shop/files/Velotric-Nomad-2-Step-Through-Cranberry-004._3fac1650-9445-4e0f-9671-71e8822e4060.jpg?width=600" alt="" loading="lazy">
+          <span class="vendor">Velotric</span><span class="pname">Velotric Nomad 2 Electric</span>
+        </a>
+        <a class="product" href="https://www.electrifiedebikes.com/products/velotric-nomad-2x">
+          <img src="https://www.electrifiedebikes.com/cdn/shop/files/Velotric-Nomad-2X-Sage-010.jpg?width=600" alt="" loading="lazy">
+          <span class="vendor">Velotric</span><span class="pname">Velotric Nomad 2X</span>
+        </a>
+        <a class="product" href="https://www.electrifiedebikes.com/products/emojo-bull-trail">
+          <img src="https://www.electrifiedebikes.com/cdn/shop/files/Emojo-Bull-Trail-006.png?width=600" alt="" loading="lazy">
+          <span class="vendor">Emojo</span><span class="pname">Emojo Bull Trail</span>
+        </a>
+        <a class="product" href="https://www.electrifiedebikes.com/products/emojo-dexter">
+          <img src="https://www.electrifiedebikes.com/cdn/shop/files/EMOJO-DEXTER-IVORY-ELECTRIFIED-EBIKE-010.png?width=600" alt="" loading="lazy">
+          <span class="vendor">Emojo</span><span class="pname">Emojo Dexter</span>
+        </a>
+      </div>
+      <div class="center"><a class="btn" href="https://www.electrifiedebikes.com/collections/hot-picks">View all</a></div>
+    </section>
+
+    <!-- Image with text -->
+    <section class="section image-text">
+      <div class="page-width split">
+        <div>
+          <p class="lead">Sun out. Plans loose. Take the long way. Around here, there's no rush to get anywhere. Just good days, open roads, and more reasons to keep going.</p>
+          <a class="btn btn-dark" href="https://www.electrifiedebikes.com/pages/contact">Visit Our Two Locations</a>
         </div>
+        <img src="https://www.electrifiedebikes.com/cdn/shop/files/velotric-ebikes-tampa-bay.webp?width=1000" alt="This is what coasting feels like" loading="lazy">
+      </div>
+    </section>
 
-        <section class="scheduler" id="scheduler" aria-labelledby="sched-title">
-          <h2 id="sched-title">Book a free test ride</h2>
-          <p class="sched-sub">on the <strong id="sched-bike"></strong></p>
+    <!-- Reviews -->
+    <section class="section rich-text">
+      <h2>650 + Google Reviews</h2>
+      <p><strong>With over 650 combined Google reviews,</strong> including 400 for our St. Petersburg shop and 240+ glowing 4.7-star reviews in Clearwater, <strong>Electrified Ebikes</strong> is proud to be Tampa Bay's top-rated local e-bike destination. From first-time riders finding their perfect setup to long-time locals keeping their rides in peak condition, our community across Pinellas County continues to share the love.</p>
+      <p>Check out our real customer feedback to see why riders trust us for expert advice, top-tier brands, and unmatched service, then drop by our Clearwater or St. Pete showroom to take a test ride today!</p>
+    </section>
 
-          <form id="lead-form" novalidate>
-            <fieldset>
-              <legend>1. Pick a day</legend>
-              <div class="day-list" id="day-list" role="radiogroup" aria-label="Day"></div>
-            </fieldset>
+    <!-- Image banner -->
+    <section class="banner" style="--img:url('https://www.electrifiedebikes.com/cdn/shop/files/488747-A001C046_230323_RORD.00454977.mov.05_16_02_06.Still001-8aea87-original-1686885696.png?width=2000')">
+      <div class="page-width banner-copy">
+        <p class="kicker">Visit Our Stores and Compare Top Models</p>
+        <h2>Unsure which Ebike is right for you?</h2>
+        <div class="btn-row left">
+          <button class="btn btn-white" data-open-matcher>Find Your Perfect Ride</button>
+          <a class="btn btn-ghost" href="https://www.electrifiedebikes.com/pages/schedule-an-appointment">Schedule an Appointment</a>
+        </div>
+      </div>
+    </section>
 
-            <fieldset>
-              <legend>2. Pick a time</legend>
-              <div class="time-list" id="time-list" role="radiogroup" aria-label="Time"></div>
-              <p class="field-error" id="slot-error"></p>
-            </fieldset>
+    <!-- Collection list -->
+    <section class="section page-width">
+      <h2 class="section-title">Find The Perfect E-Bike</h2>
+      <div class="collections">
+        <a class="card" href="https://www.electrifiedebikes.com/collections/road"><img src="https://www.electrifiedebikes.com/cdn/shop/collections/velotric-ebike-st-petersburg-store.jpg?width=700" alt="" loading="lazy"><div class="card-body"><h3 class="arrow-link">Road</h3></div></a>
+        <a class="card" href="https://www.electrifiedebikes.com/collections/off-road"><img src="https://www.electrifiedebikes.com/cdn/shop/collections/Himiway-D5-STEP-THRU-005.png?width=700" alt="" loading="lazy"><div class="card-body"><h3 class="arrow-link">Off-Road</h3></div></a>
+        <a class="card" href="https://www.electrifiedebikes.com/collections/compact"><img src="https://www.electrifiedebikes.com/cdn/shop/collections/compact-electric-bikes-tampa-bay-florida.jpg?width=700" alt="" loading="lazy"><div class="card-body"><h3 class="arrow-link">Compact</h3></div></a>
+        <a class="card" href="https://www.electrifiedebikes.com/collections/cargo"><img src="https://www.electrifiedebikes.com/cdn/shop/collections/Himiway-D5-20inch-006.png?width=700" alt="" loading="lazy"><div class="card-body"><h3 class="arrow-link">Cargo</h3></div></a>
+        <a class="card" href="https://www.electrifiedebikes.com/collections/city"><img src="https://www.electrifiedebikes.com/cdn/shop/collections/powerful_urban_ebike_1_webp.jpg?width=700" alt="" loading="lazy"><div class="card-body"><h3 class="arrow-link">City</h3></div></a>
+        <a class="card" href="https://www.electrifiedebikes.com/collections/trikes"><img src="https://www.electrifiedebikes.com/cdn/shop/collections/velotric_Triker_life_style_4.jpg?width=700" alt="" loading="lazy"><div class="card-body"><h3 class="arrow-link">Trikes</h3></div></a>
+      </div>
+    </section>
 
-            <fieldset>
-              <legend>3. Your details</legend>
-              <div class="fields">
-                <label class="field">
-                  <span>First name</span>
-                  <input name="firstName" id="firstName" autocomplete="given-name" required>
-                  <small class="field-error"></small>
-                </label>
-                <label class="field">
-                  <span>Cell phone</span>
-                  <input name="phone" id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-5555" required>
-                  <small class="field-error"></small>
-                </label>
-                <label class="field">
-                  <span>Email</span>
-                  <input name="email" id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-                  <small class="field-error"></small>
-                </label>
-              </div>
-              <label class="consent">
-                <input type="checkbox" id="smsConsent" name="smsConsent" checked>
-                <span>Text me a reminder about my test ride. Message &amp; data rates may apply.</span>
-              </label>
-            </fieldset>
+    <!-- Locations -->
+    <section class="locations">
+      <div class="page-width">
+        <h2 class="section-title">Visit Our Two Convenient Locations</h2>
+        <div class="loc-grid">
+          <div class="loc">
+            <img src="https://www.electrifiedebikes.com/cdn/shop/files/electric-bikes-st-petersburg-florida.jpg?width=600" alt="St. Petersburg store" loading="lazy">
+            <div class="loc-body">
+              <h3>Electrified E-Bikes St. Petersburg, FL</h3>
+              <p>3951 Tyrone Blvd N #801<br>St. Petersburg, FL 33709<br><strong>Call Us:</strong> <a href="tel:7272380819">(727) 238-0819</a></p>
+              <p><strong>Hours:</strong><br>M-F: 10 am - 7 pm<br>Saturday: 10 am - 5pm<br>Sunday: 11 am - 5 pm</p>
+              <a class="arrow-link" href="https://www.electrifiedebikes.com/pages/contact">Contact Us</a>
+            </div>
+          </div>
+          <div class="loc">
+            <img src="https://www.electrifiedebikes.com/cdn/shop/files/electrified-ebikes-clearwater_2.png?width=600" alt="Clearwater store" loading="lazy">
+            <div class="loc-body">
+              <h3>Electrified E-Bikes Clearwater, FL</h3>
+              <p>1602 Gulf to Bay Boulevard<br>Clearwater, Florida 33755<br><strong>Call Us:</strong> <a href="tel:7275578135">(727) 557-8135</a></p>
+              <p><strong>Hours:</strong><br>M-F: 10 am - 7 pm<br>Saturday: 10 am - 5pm<br>Sunday: 11 am - 5 pm</p>
+              <a class="arrow-link" href="https://www.electrifiedebikes.com/pages/contact">Contact Us</a>
+            </div>
+          </div>
+          <div class="loc">
+            <img src="https://www.electrifiedebikes.com/cdn/shop/files/Electrified-Shroom-ebike.png?width=600" alt="" loading="lazy">
+            <div class="loc-body">
+              <h3>Electric Bikes</h3>
+              <ul>
+                <li><a href="https://www.electrifiedebikes.com/collections/velotric">Velotric</a></li>
+                <li><a href="https://www.electrifiedebikes.com/collections/himiway">Himiway</a></li>
+                <li><a href="https://www.electrifiedebikes.com/collections/lectric">Lectric</a></li>
+                <li><a href="https://www.electrifiedebikes.com/collections/jasion">Jasion</a></li>
+                <li><a href="https://www.electrifiedebikes.com/collections/heybike">Heybike</a></li>
+                <li><a href="https://www.electrifiedebikes.com/collections/emojo">Emojo</a></li>
+                <li><a href="https://www.electrifiedebikes.com/collections/revibikes">Revibikes</a></li>
+              </ul>
+              <a class="arrow-link" href="https://www.electrifiedebikes.com/pages/contact">Contact Us</a>
+            </div>
+          </div>
+          <div class="loc">
+            <img src="https://www.electrifiedebikes.com/cdn/shop/files/Lectric-Xpress-Lite2-Electrified-Ebike-Tampa-Fl-0012.webp?width=600" alt="" loading="lazy">
+            <div class="loc-body">
+              <h3>Resources</h3>
+              <ul>
+                <li><a href="https://www.electrifiedebikes.com/pages/financing">Financing</a></li>
+                <li><a href="https://www.electrifiedebikes.com/pages/services">Service &amp; Repair</a></li>
+                <li><a href="https://www.electrifiedebikes.com/pages/brochure">Free Ebike Brochure</a></li>
+                <li><a href="#" data-open-matcher>Test Ride</a></li>
+                <li><a href="https://www.electrifiedebikes.com/pages/careers">Careers</a></li>
+                <li><a href="https://www.electrifiedebikes.com/pages/community">Community</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <button class="cta cta-block" type="submit" id="submit-btn">Book my test ride</button>
-            <p class="form-error" id="form-error" role="alert"></p>
-          </form>
+    <footer class="site-footer">
+      <div class="page-width">
+        <nav class="footer-links" aria-label="Legal">
+          <a href="https://www.electrifiedebikes.com/">© 2026 Electrified E-Bikes</a>
+          <a href="https://www.electrifiedebikes.com/policies/privacy-policy">Privacy</a>
+          <a href="https://www.electrifiedebikes.com/pages/accessibility">Accessibility</a>
+          <a href="https://www.electrifiedebikes.com/policies/terms-of-service">Billing Terms &amp; Conditions</a>
+        </nav>
+        <p class="footer-sub">Exclusive Deals, New Announcements, Early Access</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============================================================
+       Ride-by attention grabber: a rider crosses the bottom of the
+       screen a couple of times, then the pop-out offers the quiz.
+       ============================================================ -->
+  <div class="rideby" id="rideby" aria-hidden="true">
+    <button class="rideby-rider" id="rideby-rider" tabindex="-1">
+      <span class="rideby-banner">Find your perfect ride! →</span>
+      <span class="rideby-line"></span>
+      <span id="rider"></span>
+    </button>
+  </div>
+
+  <aside class="promo" id="promo" role="dialog" aria-labelledby="promo-title" aria-describedby="promo-text" hidden>
+    <button class="promo-close" id="promo-close" aria-label="Close">×</button>
+    <div class="promo-art" id="promo-art"></div>
+    <div class="promo-body">
+      <p class="promo-kicker">Not sure where to start?</p>
+      <h2 id="promo-title">Find your perfect eBike in under a minute</h2>
+      <p id="promo-text">Answer 8 quick questions and we'll match you with the right bike from Tampa Bay's largest eBike selection, then book your free test ride.</p>
+      <button class="cta" id="promo-cta" data-open-matcher>Click here to find your perfect ride <span class="cta-arrow" aria-hidden="true">→</span></button>
+      <button class="link-btn" id="promo-later">Maybe later</button>
+    </div>
+  </aside>
+
+  <button class="launcher" id="launcher" data-open-matcher hidden>
+    <span aria-hidden="true">⚡</span> Find your perfect ride
+  </button>
+
+  <!-- ============================================================
+       V1 full-screen hero (disabled). It took over the whole screen
+       before the quiz. To restore: uncomment this block, the V1 CSS
+       block at the end of css/styles.css, and the V1 hero code in
+       js/app.js.
+       ============================================================ -->
+  <!--
+  <section id="view-hero" class="view hero active" aria-labelledby="hero-title">
+    <div class="scene" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="layer clouds"></div>
+      <div class="layer hills-far"></div>
+      <div class="layer hills-near"></div>
+      <div class="road"><div class="road-lines"></div></div>
+      <div class="rider-wrap" id="rider-wrap">
+        <div class="speed-lines"><span></span><span></span><span></span></div>
+        <div id="rider"></div>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <h1 id="hero-title">Your next ride is <span class="hl">electric</span>.</h1>
+      <p>Answer 8 quick questions and we'll match you with the right eBike, then get you on it for a free test ride.</p>
+      <button class="cta" id="start-btn">
+        Click here to find your perfect ride
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+  -->
+
+  <!-- ============================================================
+       Bike matcher: quiz → match + test-ride scheduler → confirmation.
+       Opens as a window over the landing page.
+       ============================================================ -->
+  <div class="matcher" id="matcher" role="dialog" aria-modal="true" aria-labelledby="matcher-title" hidden>
+
+      <div class="matcher-scroll" id="matcher-scroll">
+        <header class="topbar">
+          <span class="brand"><span class="brand-bolt" aria-hidden="true">⚡</span><span id="matcher-title">Electrified eBikes</span></span>
+          <button class="brand close-pill" data-close-matcher aria-label="Close and return to the store page">✕ Close</button>
+        </header>
+        <!-- Questionnaire -->
+        <section id="view-quiz" class="view quiz" aria-live="polite">
+          <div class="quiz-inner">
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="quiz-meta">
+              <button class="link-btn" id="back-btn">← Back</button>
+              <span id="step-label"></span>
+            </div>
+            <div id="question" class="question"></div>
+          </div>
         </section>
 
-        <button class="link-btn restart" id="restart-btn">↺ Start over</button>
-      </div>
-    </section>
+        <!-- Match + scheduler -->
+        <section id="view-results" class="view results">
+          <div class="results-inner">
+            <p class="eyebrow">Your perfect ride</p>
+            <article class="match" id="match"></article>
 
-    <!-- 4. Confirmation -->
-    <section id="view-done" class="view done">
-      <div class="done-inner">
-        <div class="check" aria-hidden="true">✓</div>
-        <h2>You're booked, <span id="done-name"></span>!</h2>
-        <p id="done-summary"></p>
-        <div id="done-bike"></div>
-        <div class="done-actions">
-          <button class="cta" id="ics-btn">Add to my calendar</button>
-          <button class="link-btn" id="again-btn">Find another bike</button>
-        </div>
-        <p class="fine">We'll confirm by text and email. Bring a closed-toe pair of shoes and your ID.</p>
+            <div class="alts">
+              <h3>Also worth a look</h3>
+              <div class="alt-list" id="alt-list"></div>
+            </div>
+
+            <section class="scheduler" id="scheduler" aria-labelledby="sched-title">
+              <h2 id="sched-title">Book a free test ride</h2>
+              <p class="sched-sub">on the <strong id="sched-bike"></strong></p>
+
+              <form id="lead-form" novalidate>
+                <fieldset>
+                  <legend>1. Choose a store</legend>
+                  <div class="store-list" id="store-list" role="radiogroup" aria-label="Store"></div>
+                </fieldset>
+
+                <fieldset class="dates">
+                  <legend>2. Pick a day</legend>
+                  <div class="day-list" id="day-list" role="radiogroup" aria-label="Day"></div>
+                  <input type="date" id="date-input" class="date-input" aria-label="Choose another date" tabindex="-1">
+                  <p class="field-error" id="date-error"></p>
+                </fieldset>
+
+                <fieldset>
+                  <legend>3. Pick a time</legend>
+                  <div class="time-list" id="time-list" role="radiogroup" aria-label="Time"></div>
+                  <p class="field-error" id="slot-error"></p>
+                </fieldset>
+
+                <fieldset>
+                  <legend>4. Your details</legend>
+                  <div class="fields">
+                    <label class="field">
+                      <span>First name</span>
+                      <input name="firstName" id="firstName" autocomplete="given-name" required>
+                      <small class="field-error"></small>
+                    </label>
+                    <label class="field">
+                      <span>Cell phone</span>
+                      <input name="phone" id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-5555" required>
+                      <small class="field-error"></small>
+                    </label>
+                    <label class="field">
+                      <span>Email</span>
+                      <input name="email" id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                      <small class="field-error"></small>
+                    </label>
+                  </div>
+                  <label class="consent">
+                    <input type="checkbox" id="smsConsent" name="smsConsent" checked>
+                    <span>Text me a reminder about my test ride. Message &amp; data rates may apply.</span>
+                  </label>
+                </fieldset>
+
+                <button class="cta cta-block" type="submit" id="submit-btn">Book my test ride</button>
+                <p class="form-error" id="form-error" role="alert"></p>
+              </form>
+            </section>
+
+            <button class="link-btn restart" id="restart-btn">↺ Start over</button>
+          </div>
+        </section>
+
+        <!-- Confirmation -->
+        <section id="view-done" class="view done">
+          <div class="done-inner">
+            <div class="check" aria-hidden="true">✓</div>
+            <h2>You're booked, <span id="done-name"></span>!</h2>
+            <p id="done-summary"></p>
+            <div id="done-bike"></div>
+            <div class="done-actions">
+              <button class="cta" id="ics-btn">Add to my calendar</button>
+              <button class="link-btn" id="again-btn">Find another bike</button>
+            </div>
+            <p class="fine">We'll confirm by text and email. Bring closed-toe shoes and your ID.</p>
+          </div>
+        </section>
       </div>
-    </section>
-  </main>
+  </div>
 
   <script src="js/config.js"></script>
   <script src="js/bikes.js"></script>
   <script src="js/matcher.js"></script>
   <script src="js/illustrations.js"></script>
+  <script src="js/landing.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

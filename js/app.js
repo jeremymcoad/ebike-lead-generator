@@ -1,7 +1,7 @@
 (function () {
   const cfg = window.APP_CONFIG;
   const { QUESTIONS, rankBikes } = window.Matcher;
-  const { bikeSVG, riderSVG, animateRider } = window.Illustrations;
+  const { bikeSVG } = window.Illustrations;
   const $ = (s, el = document) => el.querySelector(s);
 
   const ICONS = {
@@ -16,24 +16,48 @@
     answers: {},
     ranked: [],
     selected: null,
+    store: cfg.stores[0],
+    day: null,        // Date (midnight)
     slot: null,       // Date
     lead: null
   };
 
-  // ---------- views ----------
+  // ---------- matcher window ----------
+  const matcher = $("#matcher");
+  const scroller = $("#matcher-scroll");
+  let lastFocus = null;
+
+  function openMatcher() {
+    lastFocus = document.activeElement;
+    matcher.hidden = false;
+    document.body.classList.add("matcher-open");
+    requestAnimationFrame(() => matcher.classList.add("open"));
+    window.dispatchEvent(new Event("matcher:open"));
+    startQuiz();
+  }
+  function closeMatcher() {
+    matcher.classList.remove("open");
+    document.body.classList.remove("matcher-open");
+    setTimeout(() => { matcher.hidden = true; }, 250);
+    window.dispatchEvent(new Event("matcher:close"));
+    lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
+  }
+  matcher.querySelectorAll("[data-close-matcher]").forEach((el) => el.addEventListener("click", closeMatcher));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !matcher.hidden) closeMatcher(); });
+  window.BikeApp = { open: openMatcher, close: closeMatcher };
+
   function show(id) {
-    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === id));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    matcher.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === id));
+    scroller.scrollTo({ top: 0 });
   }
 
-  // ---------- hero ----------
-  $("#dealer-name").textContent = cfg.dealerName;
-  document.title = `Find Your Perfect Ride | ${cfg.dealerName}`;
+  /* ---------- V1 full-screen hero (disabled; see index.html to restore) ----------
+  const { riderSVG, animateRider } = window.Illustrations;
   $("#rider").innerHTML = riderSVG();
   animateRider($("#rider svg"));
-
   $("#start-btn").addEventListener("click", startQuiz);
   $("#brand-link").addEventListener("click", (e) => { e.preventDefault(); show("view-hero"); });
+  ------------------------------------------------------------------------------- */
 
   function startQuiz() {
     state.step = 0;
@@ -56,7 +80,7 @@
 
     const el = $("#question");
     el.innerHTML = `
-      <h2>${q.title}</h2>
+      <h2 tabindex="-1">${q.title}</h2>
       ${q.help ? `<p class="help">${q.help}</p>` : ""}
       <div class="options ${q.options.length > 4 ? "options-5" : ""}" role="${q.multi ? "group" : "radiogroup"}" aria-label="${q.title}">
         ${q.options.map((o, i) => `
@@ -92,9 +116,8 @@
       });
     });
     if (q.multi) $("#next-btn").addEventListener("click", next);
-    $("#back-btn").style.visibility = "visible";
-    const first = el.querySelector(".option.selected") || el.querySelector(".option");
-    first && first.focus({ preventScroll: true });
+    const sel = el.querySelector(".option.selected");
+    (sel || el.querySelector("h2")).focus({ preventScroll: true });
   }
 
   function next() {
@@ -108,14 +131,14 @@
   }
 
   $("#back-btn").addEventListener("click", () => {
-    if (state.step === 0) return show("view-hero");
+    if (state.step === 0) return closeMatcher();
     state.step--;
     renderQuestion();
   });
 
   // ---------- results ----------
   const money = (n) => "$" + n.toLocaleString("en-US");
-  const classLabel = (b) => `Class ${b.class}`;
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   function showResults() {
     state.ranked = rankBikes(window.BIKES, state.answers);
@@ -148,13 +171,16 @@
           <li><span>Battery</span><strong>${b.battery}</strong></li>
           <li><span>Weight</span><strong>${b.weight} lb</strong></li>
           <li><span>Tires</span><strong>${b.tires}</strong></li>
-          <li><span>Class</span><strong>${classLabel(b)}${b.throttle ? " · throttle" : ""}</strong></li>
+          <li><span>Class</span><strong>Class ${b.class}${b.throttle ? " · throttle" : ""}</strong></li>
           <li><span>Frame</span><strong>${b.frames.map(cap).join(" / ")}${b.folding ? " · folding" : ""}</strong></li>
         </ul>
         ${top.reasons.length ? `
         <h3>Why it fits you</h3>
         <ul class="reasons">${top.reasons.slice(0, 5).map((r) => `<li>${r}</li>`).join("")}</ul>` : ""}
+        <button class="cta cta-block book-jump" type="button">Book a free test ride on this bike</button>
       </div>`;
+    $("#match .book-jump").addEventListener("click", () =>
+      $("#scheduler").scrollIntoView({ behavior: "smooth", block: "start" }));
 
     const alts = state.ranked
       .map((r, i) => ({ r, i }))
@@ -176,57 +202,133 @@
     $("#sched-bike").textContent = `${b.brand} ${b.model}`;
   }
 
-  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-
   // ---------- scheduler ----------
-  function openDays() {
-    const s = cfg.scheduling;
-    const days = [];
-    const now = new Date();
-    for (let i = 0; days.length < s.daysAhead && i < 60; i++) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-      if (!s.openDays.includes(d.getDay())) continue;
-      if (slotsFor(d).length) days.push(d);
-    }
-    return days;
-  }
+  const S = cfg.scheduling;
+  const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const sameDay = (a, b) => a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
   function slotsFor(day) {
-    const s = cfg.scheduling;
-    const earliest = Date.now() + s.minLeadHours * 3600e3;
+    const h = S.hours[day.getDay()];
+    if (!h) return [];
+    const earliest = Date.now() + S.minLeadHours * 3600e3;
     const out = [];
-    for (let m = s.firstSlotHour * 60; m <= s.lastSlotHour * 60; m += s.slotMinutes) {
+    for (let m = h[0] * 60; m <= h[1] * 60; m += S.slotMinutes) {
       const d = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 0, m);
       if (d.getTime() >= earliest) out.push(d);
     }
     return out;
   }
 
-  let activeDay = null;
+  function tileDays() {
+    const days = [];
+    const today = startOfDay(new Date());
+    for (let i = 0; days.length < S.tileDays && i < 60; i++) {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+      if (slotsFor(d).length) days.push(d);
+    }
+    return days;
+  }
+
   function renderSchedule() {
-    const days = openDays();
-    activeDay = days[0];
+    renderStores();
+    state.day = tileDays()[0];
     state.slot = null;
-    $("#day-list").innerHTML = days.map((d, i) => `
-      <button type="button" class="day ${i === 0 ? "selected" : ""}" role="radio" aria-checked="${i === 0}" data-i="${i}">
+    renderDays();
+    renderTimes();
+  }
+
+  function renderStores() {
+    $("#store-list").innerHTML = cfg.stores.map((s, i) => `
+      <button type="button" class="store ${s.id === state.store.id ? "selected" : ""}" role="radio"
+        aria-checked="${s.id === state.store.id}" data-i="${i}">
+        <strong>${s.name}</strong>
+        <span>${s.address}</span>
+        ${s.note ? `<em>${s.note}</em>` : ""}
+      </button>`).join("");
+    $("#store-list").querySelectorAll(".store").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        state.store = cfg.stores[+btn.dataset.i];
+        renderStores();
+      }));
+  }
+
+  function dayTile(d, extra = "") {
+    const sel = sameDay(d, state.day);
+    return `
+      <button type="button" class="day ${sel ? "selected" : ""} ${extra}" role="radio" aria-checked="${sel}" data-date="${isoDate(d)}">
         <span>${d.toLocaleDateString("en-US", { weekday: "short" })}</span>
         <strong>${d.getDate()}</strong>
         <span>${d.toLocaleDateString("en-US", { month: "short" })}</span>
-      </button>`).join("");
-    $("#day-list").querySelectorAll(".day").forEach((btn) =>
+      </button>`;
+  }
+
+  function renderDays() {
+    const days = tileDays();
+    const picked = state.day && !days.some((d) => sameDay(d, state.day)) ? state.day : null;
+    $("#day-list").innerHTML =
+      days.map((d) => dayTile(d)).join("") +
+      (picked ? dayTile(picked, "picked") : "") +
+      `<button type="button" class="day more" id="more-dates" aria-label="Choose another date">
+         <span class="cal" aria-hidden="true">
+           <svg viewBox="0 0 24 24" width="26" height="26"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6"/></svg>
+         </span>
+         <span>More dates</span>
+       </button>`;
+
+    $("#day-list").querySelectorAll(".day[data-date]").forEach((btn) =>
       btn.addEventListener("click", () => {
-        $("#day-list").querySelectorAll(".day").forEach((b) => { b.classList.remove("selected"); b.setAttribute("aria-checked", "false"); });
-        btn.classList.add("selected");
-        btn.setAttribute("aria-checked", "true");
-        activeDay = days[+btn.dataset.i];
-        state.slot = null;
-        renderTimes();
+        const [y, m, d] = btn.dataset.date.split("-").map(Number);
+        pickDay(new Date(y, m - 1, d));
       }));
+    $("#more-dates").addEventListener("click", openDatePicker);
+  }
+
+  // "More dates": native date picker limited to the booking window.
+  const dateInput = $("#date-input");
+  function openDatePicker() {
+    const today = startOfDay(new Date());
+    const max = new Date(today.getFullYear(), today.getMonth(), today.getDate() + S.maxDaysAhead);
+    dateInput.min = isoDate(today);
+    dateInput.max = isoDate(max);
+    dateInput.value = state.day ? isoDate(state.day) : "";
+    if (typeof dateInput.showPicker === "function") {
+      try { dateInput.showPicker(); return; } catch (_) { /* falls through */ }
+    }
+    // Fallback for browsers without showPicker(): reveal the input.
+    dateInput.classList.add("visible");
+    dateInput.focus();
+  }
+  dateInput.addEventListener("change", () => {
+    if (!dateInput.value) return;
+    const [y, m, d] = dateInput.value.split("-").map(Number);
+    const day = new Date(y, m - 1, d);
+    const today = startOfDay(new Date());
+    const max = new Date(today.getFullYear(), today.getMonth(), today.getDate() + S.maxDaysAhead);
+    if (day < today || day > max) {
+      $("#date-error").textContent = `Please choose a date within the next ${S.maxDaysAhead} days.`;
+      return;
+    }
+    if (!slotsFor(day).length) {
+      $("#date-error").textContent = "No test-ride times are left that day. Please choose another date.";
+      return;
+    }
+    dateInput.classList.remove("visible");
+    pickDay(day);
+    const tile = $(`#day-list .day[data-date="${isoDate(day)}"]`);
+    tile && tile.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+  });
+
+  function pickDay(day) {
+    state.day = day;
+    state.slot = null;
+    $("#date-error").textContent = "";
+    renderDays();
     renderTimes();
   }
 
   function renderTimes() {
-    const slots = slotsFor(activeDay);
+    const slots = slotsFor(state.day);
     $("#time-list").innerHTML = slots.map((d, i) => `
       <button type="button" class="time" role="radio" aria-checked="false" data-i="${i}">
         ${d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
@@ -291,10 +393,11 @@
       phone: "+1" + $("#phone").value.replace(/\D/g, "").replace(/^1/, ""),
       email: $("#email").value.trim(),
       smsConsent: $("#smsConsent").checked,
+      store: { id: state.store.id, name: state.store.name, address: state.store.address },
       testRide: {
         start: state.slot.toISOString(),
         localTime: state.slot.toLocaleString("en-US", { dateStyle: "full", timeStyle: "short" }),
-        minutes: cfg.scheduling.rideLengthMinutes
+        minutes: S.rideLengthMinutes
       },
       bike: { id: b.id, brand: b.brand, model: b.model, price: b.price },
       quizAnswers: state.answers,
@@ -311,7 +414,7 @@
       showDone(lead);
     } catch (err) {
       console.error(err);
-      $("#form-error").textContent = "Sorry, we couldn't book that right now. Please try again or call the store.";
+      $("#form-error").textContent = `Sorry, we couldn't book that right now. Please try again or call ${state.store.phone}.`;
     } finally {
       btn.disabled = false;
       btn.textContent = "Book my test ride";
@@ -342,7 +445,7 @@
   function showDone(lead) {
     $("#done-name").textContent = lead.firstName;
     $("#done-summary").innerHTML =
-      `Your test ride on the <strong>${lead.bike.brand} ${lead.bike.model}</strong> is set for <strong>${lead.testRide.localTime}</strong> at ${cfg.dealerName}.`;
+      `Your test ride on the <strong>${lead.bike.brand} ${lead.bike.model}</strong> is set for <strong>${lead.testRide.localTime}</strong> at our <strong>${lead.store.name}</strong> store, ${lead.store.address}.`;
     $("#done-bike").innerHTML = bikeSVG(state.selected, { className: "done-art" });
     show("view-done");
   }
@@ -353,6 +456,7 @@
     const start = new Date(l.testRide.start);
     const end = new Date(start.getTime() + l.testRide.minutes * 60e3);
     const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const esc = (s) => s.replace(/([,;\\])/g, "\\$1");
     const ics = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ebike-lead-generator//EN",
       "BEGIN:VEVENT",
@@ -360,8 +464,9 @@
       `DTSTAMP:${fmt(new Date())}`,
       `DTSTART:${fmt(start)}`,
       `DTEND:${fmt(end)}`,
-      `SUMMARY:eBike test ride - ${l.bike.brand} ${l.bike.model}`,
-      `DESCRIPTION:Test ride at ${cfg.dealerName}. ${cfg.dealerUrl}`,
+      `SUMMARY:${esc(`eBike test ride - ${l.bike.brand} ${l.bike.model}`)}`,
+      `LOCATION:${esc(`${cfg.dealerName} ${l.store.name}, ${l.store.address}`)}`,
+      `DESCRIPTION:${esc(`Test ride at ${cfg.dealerName}. ${cfg.dealerUrl}`)}`,
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
     const a = document.createElement("a");
