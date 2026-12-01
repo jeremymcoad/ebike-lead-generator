@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Your Perfect Ride | Electrified eBikes</title>
+  <meta name="description" content="Answer 8 quick questions to find the eBike that fits you, then book a free test ride.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" id="brand-link" href="#">
+      <span class="brand-bolt" aria-hidden="true">⚡</span>
+      <span id="dealer-name">Electrified eBikes</span>
+    </a>
+  </header>
+
+  <main>
+    <!-- 1. Landing animation + call to action -->
+    <section id="view-hero" class="view hero active" aria-labelledby="hero-title">
+      <div class="scene" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="layer clouds"></div>
+        <div class="layer hills-far"></div>
+        <div class="layer hills-near"></div>
+        <div class="road"><div class="road-lines"></div></div>
+        <div class="rider-wrap" id="rider-wrap">
+          <div class="speed-lines"><span></span><span></span><span></span></div>
+          <div id="rider"></div>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <h1 id="hero-title">Your next ride is <span class="hl">electric</span>.</h1>
+        <p>Answer 8 quick questions and we'll match you with the right eBike, then get you on it for a free test ride.</p>
+        <button class="cta" id="start-btn">
+          Click here to find your perfect ride
+          <span class="cta-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Questionnaire -->
+    <section id="view-quiz" class="view quiz" aria-live="polite">
+      <div class="quiz-inner">
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="quiz-meta">
+          <button class="link-btn" id="back-btn">← Back</button>
+          <span id="step-label"></span>
+        </div>
+        <div id="question" class="question"></div>
+      </div>
+    </section>
+
+    <!-- 3. Match + scheduler -->
+    <section id="view-results" class="view results">
+      <div class="results-inner">
+        <p class="eyebrow">Your perfect ride</p>
+        <article class="match" id="match"></article>
+
+        <div class="alts">
+          <h3>Also worth a look</h3>
+          <div class="alt-list" id="alt-list"></div>
+        </div>
+
+        <section class="scheduler" id="scheduler" aria-labelledby="sched-title">
+          <h2 id="sched-title">Book a free test ride</h2>
+          <p class="sched-sub">on the <strong id="sched-bike"></strong></p>
+
+          <form id="lead-form" novalidate>
+            <fieldset>
+              <legend>1. Pick a day</legend>
+              <div class="day-list" id="day-list" role="radiogroup" aria-label="Day"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. Pick a time</legend>
+              <div class="time-list" id="time-list" role="radiogroup" aria-label="Time"></div>
+              <p class="field-error" id="slot-error"></p>
+            </fieldset>
+
+            <fieldset>
+              <legend>3. Your details</legend>
+              <div class="fields">
+                <label class="field">
+                  <span>First name</span>
+                  <input name="firstName" id="firstName" autocomplete="given-name" required>
+                  <small class="field-error"></small>
+                </label>
+                <label class="field">
+                  <span>Cell phone</span>
+                  <input name="phone" id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-5555" required>
+                  <small class="field-error"></small>
+                </label>
+                <label class="field">
+                  <span>Email</span>
+                  <input name="email" id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                  <small class="field-error"></small>
+                </label>
+              </div>
+              <label class="consent">
+                <input type="checkbox" id="smsConsent" name="smsConsent" checked>
+                <span>Text me a reminder about my test ride. Message &amp; data rates may apply.</span>
+              </label>
+            </fieldset>
+
+            <button class="cta cta-block" type="submit" id="submit-btn">Book my test ride</button>
+            <p class="form-error" id="form-error" role="alert"></p>
+          </form>
+        </section>
+
+        <button class="link-btn restart" id="restart-btn">↺ Start over</button>
+      </div>
+    </section>
+
+    <!-- 4. Confirmation -->
+    <section id="view-done" class="view done">
+      <div class="done-inner">
+        <div class="check" aria-hidden="true">✓</div>
+        <h2>You're booked, <span id="done-name"></span>!</h2>
+        <p id="done-summary"></p>
+        <div id="done-bike"></div>
+        <div class="done-actions">
+          <button class="cta" id="ics-btn">Add to my calendar</button>
+          <button class="link-btn" id="again-btn">Find another bike</button>
+        </div>
+        <p class="fine">We'll confirm by text and email. Bring a closed-toe pair of shoes and your ID.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/bikes.js"></script>
+  <script src="js/matcher.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
