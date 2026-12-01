@@ -14,7 +14,7 @@ window.APP_CONFIG = {
   // Landing-page attention grabber (the Electrified guy on his eBike).
   rideBy: {
     startDelayMs: 1200,   // wait after page load before the first pass
-    passMs: 4000,         // one crossing (pass 1 left-to-right, pass 2 right-to-left)
+    passMs: 2400,         // one crossing (pass 1 left-to-right, pass 2 right-to-left)
     gapMs: 500,           // pause between passes
     waveFrom: 0.3,        // during each crossing he faces the screen and waves
     waveTo: 0.72,         //   between these fractions of the pass

@@ -209,6 +209,7 @@
    *   .face-front head turns to face the viewer
    *   .waving     near arm leaves the bars and waves
    *   .standing   rider is off the bike, standing beside it (kickstand down)
+   *   .cheer      (while standing) both hands up, like "get ELECTRIFIED!"
    */
   const GUY = {
     shirt: "#d6f23a", shirtShade: "#b9d327", shorts: "#1e2125", skin: "#e8b08a",
@@ -324,6 +325,11 @@
         <path d="M96 140 h30" stroke="${g.accent}" stroke-width="5" stroke-linecap="round"/>
         <path d="M100 150 h22" stroke="${g.accent}" stroke-width="3" stroke-linecap="round" opacity=".7"/>
         ${guyArm(84, 118, 64, 92, 58, 60, "stand-wave", "forearm-wave")}
+        <g class="stand-cheer">
+          ${guyArm(86, 118, 62, 98, 44, 70, "", "")}
+          ${guyArm(136, 118, 160, 98, 178, 70, "", "")}
+          <path d="M38 64 l-4 -7 M44 61 l0 -8 M50 63 l4 -7 M172 63 l-4 -7 M178 61 l0 -8 M184 64 l4 -7" stroke="${g.skin}" stroke-width="3.2" stroke-linecap="round"/>
+        </g>
         ${guyHeadFront(111, 84)}
       </g>`;
 

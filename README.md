@@ -18,9 +18,12 @@ Proof-of-concept lead generator for **Electrified eBikes**.
    the quiz.
 4. **Bike matcher.** Opens full screen in its own style: 8 questions, then a
    matched make and model with specs, a "why it fits you" list and alternates.
-5. **Test-ride booking.** Pick the St. Petersburg or Clearwater store, then a day
-   (date tiles plus a **More dates** calendar up to 90 days out), then a time.
-   First name, cell phone and email are required.
+5. **Test-ride booking.** Above the scheduler, the same cartoon guy stands by
+   his bike with both hands up, saying **"Don't just ride, get ELECTRIFIED!"**
+   (the bubble pops when the scheduler scrolls into view). Pick the
+   St. Petersburg or Clearwater store, then a day (date tiles plus a
+   **More dates** calendar up to 90 days out), then a time. First name, cell
+   phone and email are required.
 
 Brands in the catalog: Velotric, Himiway, Lectric, Jasion, Heybike, Emojo,
 REVIBIKES, Super73, Pedego.

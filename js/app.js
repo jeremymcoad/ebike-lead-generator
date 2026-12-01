@@ -145,6 +145,28 @@
     selectBike(0);
     renderSchedule();
     show("view-results");
+    showMascot();
+  }
+
+  // The Electrified guy stands by his bike above the scheduler, hands up:
+  // "Don't just ride, get ELECTRIFIED!" The bubble pops when he scrolls into view.
+  let mascotObserver = null;
+  function showMascot() {
+    const wrap = $("#sched-mascot");
+    $("#sched-guy").innerHTML = window.Illustrations.dealerRiderSVG();
+    const svg = $("#sched-guy svg");
+    svg.classList.remove("moving");
+    svg.classList.add("standing", "face-front", "cheer");
+    wrap.classList.remove("show");
+    if (mascotObserver) mascotObserver.disconnect();
+    if (!("IntersectionObserver" in window)) { wrap.classList.add("show"); return; }
+    mascotObserver = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        wrap.classList.add("show");
+        mascotObserver.disconnect();
+      }
+    }, { root: scroller, threshold: 0.6 });
+    mascotObserver.observe(wrap);
   }
 
   function selectBike(idx) {
@@ -180,7 +202,7 @@
         <button class="cta cta-block book-jump" type="button">Book a free test ride on this bike</button>
       </div>`;
     $("#match .book-jump").addEventListener("click", () =>
-      $("#scheduler").scrollIntoView({ behavior: "smooth", block: "start" }));
+      $("#sched-mascot").scrollIntoView({ behavior: "smooth", block: "start" }));
 
     const alts = state.ranked
       .map((r, i) => ({ r, i }))
