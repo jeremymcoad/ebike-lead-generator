@@ -286,17 +286,23 @@
   </main>
 
   <!-- ============================================================
-       Ride-by attention grabber: a rider crosses the bottom of the
-       screen a couple of times, then the pop-out offers the quiz.
+       Ride-by attention grabber: the Electrified guy rides across the
+       bottom of the screen left-to-right, then right-to-left (turning to
+       wave each time), then rides in a third time, parks, hops off and
+       stands next to his bike with the call to action in a speech bubble.
        ============================================================ -->
   <div class="rideby" id="rideby" aria-hidden="true">
-    <button class="rideby-rider" id="rideby-rider" tabindex="-1">
-      <span class="rideby-banner">Find your perfect ride! →</span>
-      <span class="rideby-line"></span>
-      <span id="rider"></span>
-    </button>
+    <div class="rideby-rider" id="rideby-rider">
+      <div class="rideby-bubble" id="rideby-bubble" role="dialog" aria-label="Find your perfect ride" hidden>
+        <button class="cta" data-open-matcher>Click here to find your perfect ride <span class="cta-arrow" aria-hidden="true">→</span></button>
+        <button class="bubble-close" id="bubble-close" aria-label="Dismiss">×</button>
+      </div>
+      <button class="rider-btn" id="rider-btn" tabindex="-1" aria-label="Find your perfect ride" data-open-matcher><span id="rider"></span></button>
+    </div>
   </div>
 
+  <!-- V2 pop-out card (disabled; replaced by the parked rider's speech bubble).
+       To restore: uncomment, and call showPromo() instead of park() in js/landing.js.
   <aside class="promo" id="promo" role="dialog" aria-labelledby="promo-title" aria-describedby="promo-text" hidden>
     <button class="promo-close" id="promo-close" aria-label="Close">×</button>
     <div class="promo-art" id="promo-art"></div>
@@ -308,6 +314,7 @@
       <button class="link-btn" id="promo-later">Maybe later</button>
     </div>
   </aside>
+  -->
 
   <button class="launcher" id="launcher" data-open-matcher hidden>
     <span aria-hidden="true">⚡</span> Find your perfect ride
@@ -351,7 +358,7 @@
 
       <div class="matcher-scroll" id="matcher-scroll">
         <header class="topbar">
-          <span class="brand"><span class="brand-bolt" aria-hidden="true">⚡</span><span id="matcher-title">Electrified eBikes</span></span>
+          <span class="brand brand-logo"><img src="https://www.electrifiedebikes.com/cdn/shop/files/electric-bikes-tampa-bay-florida-stores.png?width=500" alt="Electrified eBikes" id="matcher-title" width="170" height="31"></span>
           <button class="brand close-pill" data-close-matcher aria-label="Close and return to the store page">✕ Close</button>
         </header>
         <!-- Questionnaire -->

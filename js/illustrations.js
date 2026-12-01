@@ -199,5 +199,187 @@
     return () => cancelAnimationFrame(id);
   }
 
-  window.Illustrations = { bikeSVG, riderSVG, animateRider };
+  /*
+   * Store mascot for the landing-page ride-by: a cartoon of the Electrified
+   * guy (gray beard, glasses, dark cap with sunglasses on the brim, neon
+   * shirt) on a black moto-style fat-tire eBike.
+   *
+   * State is driven by classes on the <svg>:
+   *   .moving     wheels spin, legs pedal
+   *   .face-front head turns to face the viewer
+   *   .waving     near arm leaves the bars and waves
+   *   .standing   rider is off the bike, standing beside it (kickstand down)
+   */
+  const GUY = {
+    shirt: "#d6f23a", shirtShade: "#b9d327", shorts: "#1e2125", skin: "#e8b08a",
+    skinShade: "#d4966e", beard: "#eceae6", cap: "#2f3439", glasses: "#1b1b1b",
+    shoe: "#f2f2f2", frame: "#1d2126", frame2: "#2c3238", accent: "#ff7a1a"
+  };
+
+  function guyHeadProfile(cx, cy) {
+    const g = GUY;
+    return `
+      <g class="head-profile">
+        <path d="M${cx - 6} ${cy + 14} l2 12 h10 l-1 -12z" fill="${g.skinShade}"/>
+        <circle cx="${cx}" cy="${cy}" r="18" fill="${g.skin}"/>
+        <path d="M${cx + 2} ${cy + 2} q16 2 17 6 q-2 14 -14 16 q-12 1 -16 -8 q4 -4 13 -14z" fill="${g.beard}"/>
+        <path d="M${cx + 8} ${cy + 9} q6 1 10 -1" stroke="#b8b2aa" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="${cx - 5}" cy="${cy + 1}" r="4" fill="${g.skinShade}"/>
+        <path d="M${cx - 2} ${cy - 3} L${cx + 12} ${cy - 3}" stroke="${g.glasses}" stroke-width="2"/>
+        <rect x="${cx + 9}" y="${cy - 6}" width="9" height="7" rx="2.5" fill="rgba(70,80,90,.55)" stroke="${g.glasses}" stroke-width="2"/>
+        <path d="M${cx - 19} ${cy - 4} q2 -18 19 -19 q16 0 19 15 z" fill="${g.cap}"/>
+        <path d="M${cx + 14} ${cy - 7} q10 -1 18 3 q-8 3 -18 2z" fill="${g.cap}"/>
+        <rect x="${cx - 4}" y="${cy - 17}" width="12" height="4" rx="2" fill="#5b636b"/>
+      </g>`;
+  }
+
+  function guyHeadFront(cx, cy) {
+    const g = GUY;
+    return `
+      <g class="head-front">
+        <path d="M${cx - 7} ${cy + 14} v12 h14 v-12z" fill="${g.skinShade}"/>
+        <ellipse cx="${cx - 17}" cy="${cy + 1}" rx="4" ry="5" fill="${g.skinShade}"/>
+        <ellipse cx="${cx + 17}" cy="${cy + 1}" rx="4" ry="5" fill="${g.skinShade}"/>
+        <ellipse cx="${cx}" cy="${cy}" rx="17" ry="19" fill="${g.skin}"/>
+        <path d="M${cx - 16} ${cy + 2} q1 20 16 22 q15 -2 16 -22 q-4 6 -9 7 q-7 -3 -14 0 q-5 -1 -9 -7z" fill="${g.beard}"/>
+        <path d="M${cx - 9} ${cy + 8} q9 -5 18 0" stroke="${g.beard}" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M${cx - 5} ${cy + 13} q5 4 10 0" stroke="#9c5a4a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <rect x="${cx - 15}" y="${cy - 5}" width="12" height="9" rx="3.5" fill="rgba(70,80,90,.35)" stroke="${g.glasses}" stroke-width="2.2"/>
+        <rect x="${cx + 3}" y="${cy - 5}" width="12" height="9" rx="3.5" fill="rgba(70,80,90,.35)" stroke="${g.glasses}" stroke-width="2.2"/>
+        <path d="M${cx - 3} ${cy - 1} h6" stroke="${g.glasses}" stroke-width="2"/>
+        <circle cx="${cx - 9}" cy="${cy}" r="1.6" fill="#222"/><circle cx="${cx + 9}" cy="${cy}" r="1.6" fill="#222"/>
+        <path d="M${cx - 13} ${cy - 9} q4 -3 8 -1 M${cx + 5} ${cy - 10} q4 -2 8 1" stroke="#cfcac4" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M${cx - 18} ${cy - 8} q0 -20 18 -20 q18 0 18 20 z" fill="${g.cap}"/>
+        <path d="M${cx - 21} ${cy - 9} q21 -5 42 0 q-21 6 -42 0z" fill="#23282c"/>
+        <ellipse cx="${cx - 6}" cy="${cy - 18}" rx="5.5" ry="3.5" fill="#111"/>
+        <ellipse cx="${cx + 6}" cy="${cy - 18}" rx="5.5" ry="3.5" fill="#111"/>
+        <path d="M${cx - 1} ${cy - 18} h2" stroke="#111" stroke-width="2"/>
+      </g>`;
+  }
+
+  /* Arm made of a sleeve (shirt), forearm (skin) and hand. */
+  function guyArm(sx, sy, ex, ey, hx, hy, cls, forearmCls) {
+    const g = GUY;
+    const mx = sx + (ex - sx) * 0.45, my = sy + (ey - sy) * 0.45;
+    return `
+      <g class="${cls || ""}">
+        <path d="M${sx} ${sy} L${ex} ${ey}" stroke="${g.skin}" stroke-width="9" stroke-linecap="round"/>
+        <path d="M${sx} ${sy} L${mx} ${my}" stroke="${g.shirt}" stroke-width="15" stroke-linecap="round"/>
+        <g class="${forearmCls || ""}" style="transform-origin:${ex}px ${ey}px">
+          <path d="M${ex} ${ey} L${hx} ${hy}" stroke="${g.skin}" stroke-width="8.5" stroke-linecap="round"/>
+          <circle cx="${hx}" cy="${hy}" r="6" fill="${g.skin}"/>
+        </g>
+      </g>`;
+  }
+
+  function dealerRiderSVG() {
+    const g = GUY;
+    const rW = { x: 80, y: 242 }, fW = { x: 264, y: 242 };
+    const bike = `
+      <g class="bike">
+        ${wheel(rW.x, rW.y, 44, 15, "spin")}
+        ${wheel(fW.x, fW.y, 44, 15, "spin")}
+        <path d="M38 226 A48 48 0 0 1 120 208" stroke="${g.frame}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M222 206 A48 48 0 0 1 300 214" stroke="${g.frame}" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M${rW.x} ${rW.y} L160 214" stroke="${g.frame}" stroke-width="9" stroke-linecap="round"/>
+        <path d="M72 168 L96 206" stroke="${g.frame2}" stroke-width="7" stroke-linecap="round"/>
+        <path d="M150 164 L240 124" stroke="${g.frame}" stroke-width="10" stroke-linecap="round"/>
+        <path d="M160 214 L240 132" stroke="${g.frame}" stroke-width="10" stroke-linecap="round"/>
+        <rect x="112" y="166" width="88" height="40" rx="9" fill="${g.frame2}"/>
+        <rect x="120" y="182" width="56" height="5" rx="2.5" fill="${g.accent}"/>
+        <rect x="60" y="154" width="116" height="16" rx="8" fill="#0f1113"/>
+        <path d="M240 122 L264 242 M246 122 L270 242" stroke="#8d99ae" stroke-width="5" stroke-linecap="round"/>
+        <path d="M240 124 L230 94 L212 90" stroke="#15181b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="252" cy="140" r="10" fill="#fff3b0" stroke="#15181b" stroke-width="3"/>
+        <path class="kickstand" d="M150 216 L128 286" stroke="#4a525a" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="160" cy="214" r="9" fill="#3e4c59"/>
+      </g>`;
+
+    // Riding pose: hip on the seat, hands on the grip at (212, 90).
+    const ride = `
+      <g class="ride-pose">
+        <g class="leg-far"><path class="thigh" stroke="${g.shorts}" stroke-width="17" stroke-linecap="round" fill="none" opacity=".8"/><path class="shin" stroke="${g.skinShade}" stroke-width="10" stroke-linecap="round" fill="none"/><path class="shoe" stroke="#cfcfcf" stroke-width="8" stroke-linecap="round"/></g>
+        ${guyArm(168, 100, 192, 122, 212, 92, "arm-far", "")}
+        <path d="M126 150 L162 92" stroke="${g.shirt}" stroke-width="34" stroke-linecap="round"/>
+        <path d="M128 156 L150 120" stroke="${g.shirtShade}" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+        <path d="M118 158 h26" stroke="${g.shorts}" stroke-width="16" stroke-linecap="round"/>
+        <g class="leg-near"><path class="thigh" stroke="${g.shorts}" stroke-width="18" stroke-linecap="round" fill="none"/><path class="shin" stroke="${g.skin}" stroke-width="10.5" stroke-linecap="round" fill="none"/><path class="shoe" stroke="${g.shoe}" stroke-width="9" stroke-linecap="round"/></g>
+        <g class="crank"><path stroke="#8d99ae" stroke-width="5" stroke-linecap="round"/></g>
+        ${guyArm(164, 98, 190, 120, 212, 92, "arm-bars", "")}
+        ${guyArm(166, 96, 186, 64, 196, 34, "arm-wave", "forearm-wave")}
+        <g class="heads">
+          ${guyHeadProfile(172, 64)}
+          ${guyHeadFront(172, 64)}
+        </g>
+      </g>`;
+
+    // Standing pose: off the bike, in front of it, facing the viewer.
+    const stand = `
+      <g class="stand-pose">
+        <path d="M100 226 L98 276 M122 226 L124 276" stroke="${g.skin}" stroke-width="11" stroke-linecap="round"/>
+        <ellipse cx="96" cy="282" rx="11" ry="6" fill="${g.shoe}"/><ellipse cx="126" cy="282" rx="11" ry="6" fill="${g.shoe}"/>
+        <path d="M88 176 h46 l4 52 h-24 l-3 -14 l-3 14 h-24z" fill="${g.shorts}"/>
+        ${guyArm(138, 118, 152, 150, 162, 162, "stand-rest", "")}
+        <path d="M84 112 q27 -9 54 0 l6 22 l-10 4 l-2 44 h-48 l-2 -44 l-10 -4z" fill="${g.shirt}"/>
+        <path d="M96 140 h30" stroke="${g.accent}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M100 150 h22" stroke="${g.accent}" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        ${guyArm(84, 118, 64, 92, 58, 60, "stand-wave", "forearm-wave")}
+        ${guyHeadFront(111, 84)}
+      </g>`;
+
+    return `
+      <svg viewBox="0 0 340 300" class="dealer-rider moving" aria-hidden="true">
+        <ellipse cx="172" cy="288" rx="150" ry="8" fill="rgba(0,0,0,.18)"/>
+        ${bike}
+        ${ride}
+        ${stand}
+      </svg>`;
+  }
+
+  /* Pedaling for the mascot (two-bone IK, feet stay on the pedals). */
+  function animateDealerRider(svg) {
+    const hip = { x: 130, y: 156 }, bb = { x: 160, y: 214 }, crank = 17;
+    const L1 = 45, L2 = 46;
+    const parts = (sel) => ({
+      thigh: svg.querySelector(`${sel} .thigh`),
+      shin: svg.querySelector(`${sel} .shin`),
+      shoe: svg.querySelector(`${sel} .shoe`)
+    });
+    const near = parts(".leg-near"), far = parts(".leg-far");
+    const crankPath = svg.querySelector(".crank path");
+
+    function solve(angle) {
+      const f = { x: bb.x + Math.cos(angle) * crank, y: bb.y + Math.sin(angle) * crank };
+      const dx = f.x - hip.x, dy = f.y - hip.y;
+      const d = Math.min(Math.hypot(dx, dy), L1 + L2 - 0.01);
+      const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+      const h = Math.sqrt(Math.max(L1 * L1 - a * a, 0));
+      const mx = hip.x + (a * dx) / d, my = hip.y + (a * dy) / d;
+      const k1 = { x: mx + (h * dy) / d, y: my - (h * dx) / d };
+      const k2 = { x: mx - (h * dy) / d, y: my + (h * dx) / d };
+      return { f, knee: k1.x > k2.x ? k1 : k2 };
+    }
+    function drawLeg(p, s) {
+      p.thigh.setAttribute("d", `M${hip.x} ${hip.y} L${s.knee.x} ${s.knee.y}`);
+      p.shin.setAttribute("d", `M${s.knee.x} ${s.knee.y} L${s.f.x} ${s.f.y}`);
+      p.shoe.setAttribute("d", `M${s.f.x - 4} ${s.f.y + 2} l14 0`);
+    }
+    let angle = 0.6, last = null, id = null;
+    function draw() {
+      const n = solve(angle), fr = solve(angle + Math.PI);
+      drawLeg(near, n); drawLeg(far, fr);
+      crankPath.setAttribute("d", `M${fr.f.x} ${fr.f.y} L${n.f.x} ${n.f.y}`);
+    }
+    function loop(t) {
+      if (last != null && svg.classList.contains("moving")) angle += ((t - last) / 1000) * Math.PI * 2 * 1.3;
+      last = t;
+      draw();
+      id = requestAnimationFrame(loop);
+    }
+    draw();
+    id = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(id);
+  }
+
+  window.Illustrations = { bikeSVG, riderSVG, animateRider, dealerRiderSVG, animateDealerRider };
 })();

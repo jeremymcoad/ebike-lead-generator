@@ -67,6 +67,9 @@ body.matcher-open { overflow: hidden; }
   backdrop-filter: blur(6px);
 }
 .brand-bolt { color: var(--green); }
+.brand-logo { background: rgba(255, 255, 255, .95); padding: 7px 14px; }
+.brand-logo img { display: block; width: 170px; height: auto; }
+@media (max-width: 600px) { .brand-logo img { width: 130px; } }
 .close-pill { font-size: 1rem; font-weight: 600; }
 
 /* ---------- views ---------- */
@@ -278,34 +281,72 @@ body.matcher-open { overflow: hidden; }
 }
 .book-jump { margin-top: 22px; }
 
-/* ---------- ride-by rider (crosses the landing page) ---------- */
+/* ---------- ride-by mascot (crosses the landing page, then parks) ---------- */
 .rideby {
   position: fixed; left: 0; right: 0; bottom: 0; height: 0; z-index: 90;
   pointer-events: none; visibility: hidden;
 }
 .rideby.active { visibility: visible; }
 .rideby-rider {
-  position: absolute; left: 0; bottom: 6px;
-  display: flex; align-items: center;
-  background: none; border: 0; padding: 0; cursor: pointer;
-  pointer-events: auto;
+  position: absolute; left: 0; bottom: 4px;
+  width: clamp(150px, 16vw, 220px);
   transform: translateX(-120vw);
-  filter: drop-shadow(0 6px 10px rgba(13, 27, 42, .25));
+  filter: drop-shadow(0 6px 10px rgba(13, 27, 42, .22));
 }
-.rideby #rider { width: clamp(150px, 17vw, 230px); display: block; }
-.rideby #rider .rider-svg { width: 100%; height: auto; display: block; overflow: visible; }
-.rideby #rider .spin { animation: spin .6s linear infinite; }
+.rideby-rider.parked { left: auto; right: clamp(8px, 2vw, 28px); transform: none; }
+.rider-btn { display: block; width: 100%; background: none; border: 0; padding: 0; cursor: pointer; pointer-events: auto; }
+.rider-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 12px; }
+#rider { display: block; }
+#rider.rtl svg { transform: scaleX(-1); }
+.dealer-rider { width: 100%; height: auto; display: block; overflow: visible; }
+
+/* mascot states */
+.dealer-rider .ride-pose .head-front, .dealer-rider .arm-wave,
+.dealer-rider .stand-pose, .dealer-rider .kickstand { display: none; }
+.dealer-rider.face-front .ride-pose .head-front { display: inline; }
+.dealer-rider.face-front .head-profile { display: none; }
+.dealer-rider.waving .arm-wave { display: inline; }
+.dealer-rider.waving .arm-bars { display: none; }
+.dealer-rider.standing .ride-pose { display: none; }
+.dealer-rider.standing .stand-pose, .dealer-rider.standing .kickstand { display: inline; }
+.dealer-rider.moving .spin { animation: spin .5s linear infinite; }
+.dealer-rider .forearm-wave { animation: wave .45s ease-in-out infinite alternate; }
+.dealer-rider .stand-pose { animation: hop .45s ease-out; transform-origin: 110px 284px; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.rideby-banner {
-  align-self: flex-start; margin-top: 8px;
-  background: var(--green); color: #fff; font-weight: 800; white-space: nowrap;
-  font-size: clamp(.85rem, 1.4vw, 1.05rem);
-  padding: 8px 16px; border-radius: 999px;
-  box-shadow: 0 6px 14px rgba(0, 158, 99, .35);
-  animation: flutter .5s ease-in-out infinite alternate;
+@keyframes wave { from { transform: rotate(-22deg); } to { transform: rotate(18deg); } }
+@keyframes hop { 0% { transform: translate(18px, -26px) scale(.96); } 60% { transform: translate(2px, 3px); } 100% { transform: none; } }
+.rideby-rider.braking { animation: brake .35s ease-out; }
+@keyframes brake { 0% { transform: rotate(0); } 40% { transform: rotate(-3deg); } 100% { transform: rotate(0); } }
+
+/* speech bubble with the call to action */
+.rideby-bubble {
+  position: absolute; right: 88%; bottom: 62%;
+  pointer-events: auto;
+  background: #fff; border-radius: 22px; padding: 12px;
+  box-shadow: 0 16px 40px rgba(13, 27, 42, .28);
+  transform-origin: 100% 100%;
+  animation: bubble-in .45s cubic-bezier(.2, 1.4, .4, 1) both;
 }
-.rideby-line { align-self: flex-start; margin-top: 24px; width: 34px; height: 2px; background: #2b2d42; }
-@keyframes flutter { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(3px) rotate(1deg); } }
+.rideby-bubble[hidden] { display: none; }
+.rideby-bubble::after {
+  content: ""; position: absolute; right: -10px; bottom: 14px;
+  border: 12px solid transparent; border-left-color: #fff; border-right: 0;
+  transform: rotate(18deg);
+}
+.rideby-bubble .cta { white-space: nowrap; font-size: clamp(.95rem, 1.3vw, 1.1rem); padding: 14px 22px; animation: pulse 2s ease 1s infinite; }
+.bubble-close {
+  position: absolute; top: -10px; left: -10px;
+  width: 30px; height: 30px; border-radius: 50%; border: 0;
+  background: var(--navy); color: #fff; font-size: 1.15rem; line-height: 1;
+  box-shadow: 0 4px 10px rgba(13, 27, 42, .3);
+}
+.bubble-close:hover { background: var(--navy-2); }
+@keyframes bubble-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@media (max-width: 600px) {
+  .rideby-rider { width: 138px; }
+  .rideby-bubble { right: 80%; bottom: 72%; padding: 8px; }
+  .rideby-bubble .cta { white-space: normal; width: min(200px, calc(100vw - 150px)); font-size: .92rem; padding: 12px 14px; line-height: 1.2; }
+}
 
 /* ---------- pop-out call to action ---------- */
 .promo {

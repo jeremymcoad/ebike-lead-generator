@@ -13,7 +13,6 @@
     const t = e.target.closest("[data-open-matcher]");
     if (!t) return;
     e.preventDefault();
-    hidePromo(false);
     openMatcher();
   });
 
@@ -48,61 +47,131 @@
   if (!reduceMotion) play();
 
   // ---------- ride-by ----------
+  const R = cfg.rideBy;
   const layer = $("#rideby");
   const rider = $("#rideby-rider");
-  $("#rider").innerHTML = window.Illustrations.riderSVG();
-  rider.addEventListener("click", () => { stopRide(); showPromo(); openMatcher(); });
+  const holder = $("#rider");
+  const bubble = $("#rideby-bubble");
+  holder.innerHTML = window.Illustrations.dealerRiderSVG();
+  const svg = holder.querySelector("svg");
+  const set = (cls, on) => svg.classList.toggle(cls, on);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const matcherOpen = () => !$("#matcher").hidden;
 
-  let stopLegs = null, anim = null, cancelled = false;
+  let stopLegs = null, anim = null, cancelled = false, parked = false;
+
   function stopRide() {
+    if (parked) return;
     cancelled = true;
     if (anim) anim.cancel();
     if (stopLegs) stopLegs();
     layer.classList.remove("active");
   }
 
-  function pass() {
+  // One crossing. dir = 1 left-to-right, -1 right-to-left.
+  function pass(dir) {
     return new Promise((resolve) => {
-      const w = rider.offsetWidth;
+      const w = rider.offsetWidth, vw = window.innerWidth;
+      const from = dir > 0 ? -w - 20 : vw + 20, to = dir > 0 ? vw + 20 : -w - 20;
+      holder.classList.toggle("rtl", dir < 0);
+      set("moving", true);
       anim = rider.animate(
-        [
-          { transform: `translateX(${-w - 20}px)` },
-          { transform: `translateX(${window.innerWidth + 20}px)` }
-        ],
-        { duration: cfg.rideBy.passMs, easing: "linear", fill: "forwards" }
+        [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }],
+        { duration: R.passMs, easing: "linear", fill: "forwards" }
       );
-      anim.onfinish = resolve;
-      anim.oncancel = resolve;
+      // Turn to the viewer and wave through the middle of the screen.
+      const tick = () => {
+        if (!anim || anim.playState !== "running") return;
+        const p = anim.currentTime / R.passMs;
+        const waving = p > R.waveFrom && p < R.waveTo;
+        set("face-front", waving);
+        set("waving", waving);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      anim.onfinish = anim.oncancel = () => { set("face-front", false); set("waving", false); resolve(); };
     });
   }
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  async function runRideBy() {
-    if (reduceMotion) { await wait(2000); showPromo(); return; }
-    await wait(cfg.rideBy.startDelayMs);
-    if (cancelled || matcherOpen()) return;
-    layer.classList.add("active");
-    stopLegs = window.Illustrations.animateRider($("#rider svg"));
-    for (let i = 0; i < cfg.rideBy.passes && !cancelled; i++) {
-      await pass();
-      if (i < cfg.rideBy.passes - 1) await wait(cfg.rideBy.gapMs);
-    }
+  // Third pass: ride in from the left, brake, hop off and stand by the bike.
+  async function rideInAndPark() {
+    const w = rider.offsetWidth, vw = window.innerWidth;
+    const right = Math.min(Math.max(vw * 0.02, 8), 28); // matches .parked right: clamp(8px, 2vw, 28px)
+    const stopX = vw - w - right;
+    holder.classList.remove("rtl");
+    set("moving", true);
+    anim = rider.animate(
+      [{ transform: `translateX(${-w - 20}px)` }, { transform: `translateX(${stopX}px)` }],
+      { duration: R.parkMs, easing: "cubic-bezier(.25,.7,.35,1)", fill: "forwards" }
+    );
+    await new Promise((r) => { anim.onfinish = anim.oncancel = r; });
     if (cancelled) return;
-    stopRide();
-    await wait(cfg.rideBy.popupDelayMs);
-    if (!matcherOpen()) showPromo();
+    // Pin to the corner so it stays put if the window is resized.
+    anim.cancel();
+    rider.classList.add("parked", "braking");
+    set("moving", false);
+    parked = true;
+    await wait(350);
+    set("standing", true);          // hops off; kickstand down
+    set("face-front", true);
+    await wait(R.bubbleDelayMs);
+    showBubble();
   }
 
-  const matcherOpen = () => !$("#matcher").hidden;
+  function showBubble() {
+    layer.classList.add("active");
+    layer.removeAttribute("aria-hidden");
+    $("#rider-btn").tabIndex = 0;
+    launcher.hidden = true;
+    bubble.hidden = false;
+  }
 
-  // ---------- pop-out ----------
-  const promo = $("#promo");
+  function dismissParked() {
+    bubble.hidden = true;
+    layer.classList.remove("active");
+    layer.setAttribute("aria-hidden", "true");
+    if (stopLegs) stopLegs();
+    launcher.hidden = false;
+  }
+
+  async function runRideBy() {
+    if (reduceMotion) {
+      // No riding: show him parked next to the bike with the bubble.
+      rider.classList.add("parked");
+      set("moving", false); set("standing", true); set("face-front", true);
+      parked = true;
+      await wait(1500);
+      if (!matcherOpen()) showBubble();
+      return;
+    }
+    await wait(R.startDelayMs);
+    if (cancelled || matcherOpen()) return;
+    layer.classList.add("active");
+    stopLegs = window.Illustrations.animateDealerRider(svg);
+    await pass(1);
+    if (cancelled) return;
+    await wait(R.gapMs);
+    if (cancelled) return;
+    await pass(-1);
+    if (cancelled) return;
+    await wait(R.gapMs);
+    if (cancelled) return;
+    await rideInAndPark();
+  }
+
+  // ---------- launcher (after the bubble is dismissed or the quiz is closed) ----------
   const launcher = $("#launcher");
+  $("#bubble-close").addEventListener("click", dismissParked);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !bubble.hidden && !matcherOpen()) dismissParked();
+  });
+
+  /* V2 pop-out card (disabled; see index.html to restore)
+  const promo = $("#promo");
   $("#promo-art").innerHTML = window.Illustrations.bikeSVG(
     { brand: "Electrified", model: "eBike", style: "fat", color: "#365bb6", frames: ["step-over"], tires: '26" x 4"' },
     { className: "promo-bike" }
   );
-
   function showPromo() {
     launcher.hidden = true;
     promo.hidden = false;
@@ -116,13 +185,12 @@
   }
   $("#promo-close").addEventListener("click", () => hidePromo());
   $("#promo-later").addEventListener("click", () => hidePromo());
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !promo.hidden && !matcherOpen()) hidePromo();
-  });
+  */
 
-  // When the matcher closes, leave the launcher so the visitor can come back.
-  window.addEventListener("matcher:close", () => { stopRide(); launcher.hidden = false; });
-  window.addEventListener("matcher:open", () => { stopRide(); launcher.hidden = true; });
+  // Opening the quiz stops a ride in progress and tucks the parked rider away;
+  // closing it leaves the launcher so the visitor can come back.
+  window.addEventListener("matcher:open", () => { stopRide(); if (parked) dismissParked(); launcher.hidden = true; });
+  window.addEventListener("matcher:close", () => { launcher.hidden = false; });
 
   runRideBy();
 })();

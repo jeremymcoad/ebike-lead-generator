@@ -11,13 +11,15 @@ window.APP_CONFIG = {
   // CRM form endpoint, serverless function, etc.).
   leadWebhookUrl: "",
 
-  // Landing-page attention grabber.
+  // Landing-page attention grabber (the Electrified guy on his eBike).
   rideBy: {
-    startDelayMs: 1500,   // wait after page load before the first pass
-    passes: 2,            // times the rider crosses the screen
-    passMs: 7000,         // duration of one crossing
-    gapMs: 900,           // pause between crossings
-    popupDelayMs: 400     // pause after the last pass before the pop-out
+    startDelayMs: 1200,   // wait after page load before the first pass
+    passMs: 4000,         // one crossing (pass 1 left-to-right, pass 2 right-to-left)
+    gapMs: 500,           // pause between passes
+    waveFrom: 0.3,        // during each crossing he faces the screen and waves
+    waveTo: 0.72,         //   between these fractions of the pass
+    parkMs: 2200,         // pass 3: ride in from the left and brake to a stop
+    bubbleDelayMs: 900    // after hopping off, wave, then show the speech bubble
   },
 
   stores: [

@@ -5,13 +5,17 @@ Proof-of-concept lead generator for **Electrified eBikes**.
 1. **Landing page.** A copy of the electrifiedebikes.com homepage (header,
    slideshow, brand marquee, store sections, locations, footer). Images and
    links point at the live store.
-2. **Ride-by.** Shortly after the page loads, a rider pulling a "Find your
-   perfect ride!" banner pedals across the bottom of the screen twice, without
-   blocking the page. Clicking the rider starts the quiz.
-3. **Pop-out.** After the last pass, a card slides in at the bottom right with
-   **"Click here to find your perfect ride"**. If it's dismissed, a small
-   "Find your perfect ride" button stays in the bottom-left corner. The store's
-   own "Book a Test Ride" buttons also open the quiz.
+2. **Ride-by.** Shortly after the page loads, a cartoon of the Electrified guy
+   (gray beard, glasses, cap with sunglasses on the brim, neon shirt) rides a
+   black moto-style eBike along the bottom of the screen, left to right and then
+   right to left. Mid-screen on each pass he turns to face the viewer and waves.
+   Clicking him starts the quiz.
+3. **Parked call to action.** On the third pass he rides in from the left, brakes,
+   hops off and stands next to his bike (kickstand down) in the bottom-right
+   corner, with **"Click here to find your perfect ride"** in a speech bubble.
+   If the bubble is dismissed, a small "Find your perfect ride" button stays in
+   the bottom-left corner. The store's own "Book a Test Ride" buttons also open
+   the quiz.
 4. **Bike matcher.** Opens full screen in its own style: 8 questions, then a
    matched make and model with specs, a "why it fits you" list and alternates.
 5. **Test-ride booking.** Pick the St. Petersburg or Clearwater store, then a day
@@ -101,9 +105,12 @@ sharing it publicly (for example on GitHub Pages). For production, the ride-by,
 pop-out and matcher are meant to be embedded in the real store site rather than
 served alongside a copy of it.
 
-Ride-by timing (start delay, number of passes, speed) is in `js/config.js` under
-`rideBy`. Visitors who have turned on reduced motion skip the animation and see
-the pop-out after two seconds.
+Ride-by timing (start delay, crossing speed, when he waves, the park-in) is in
+`js/config.js` under `rideBy`. Visitors who have turned on reduced motion skip
+the riding and see him already parked with the speech bubble.
+
+The earlier pop-out card (V2) that appeared after the passes is kept commented
+out in `index.html` and `js/landing.js`.
 
 ## Restoring the original full-screen hero
 
