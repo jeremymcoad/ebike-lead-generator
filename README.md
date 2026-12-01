@@ -1,10 +1,22 @@
 # ebike-lead-generator
 
-Proof-of-concept lead generator for **Electrified eBikes**. A visitor watches a
-rider pedal onto the screen, clicks **"Click here to find your perfect ride"**,
-answers 8 quick questions, and gets a matched make and model with specs and a
-"why it fits you" list. They then book a test ride on that bike by entering
-their first name, cell phone and email.
+Proof-of-concept lead generator for **Electrified eBikes**.
+
+1. **Landing page.** A copy of the electrifiedebikes.com homepage (header,
+   slideshow, brand marquee, store sections, locations, footer). Images and
+   links point at the live store.
+2. **Ride-by.** Shortly after the page loads, a rider pulling a "Find your
+   perfect ride!" banner pedals across the bottom of the screen twice, without
+   blocking the page. Clicking the rider starts the quiz.
+3. **Pop-out.** After the last pass, a card slides in at the bottom right with
+   **"Click here to find your perfect ride"**. If it's dismissed, a small
+   "Find your perfect ride" button stays in the bottom-left corner. The store's
+   own "Book a Test Ride" buttons also open the quiz.
+4. **Bike matcher.** Opens full screen in its own style: 8 questions, then a
+   matched make and model with specs, a "why it fits you" list and alternates.
+5. **Test-ride booking.** Pick the St. Petersburg or Clearwater store, then a day
+   (date tiles plus a **More dates** calendar up to 90 days out), then a time.
+   First name, cell phone and email are required.
 
 Brands in the catalog: Velotric, Himiway, Lectric, Jasion, Heybike, Emojo,
 REVIBIKES, Super73, Pedego.
@@ -36,9 +48,11 @@ visitor can switch to any of them before booking.
 ## Project layout
 
 ```
-index.html            screens: landing animation, quiz, match + scheduler, confirmation
-css/styles.css        all styling (responsive, honours reduced-motion)
-js/config.js          dealer name, lead webhook URL, store hours / booking slots
+index.html            landing page copy, ride-by + pop-out, matcher (quiz, match + scheduler, confirmation)
+css/landing.css       landing-page styles that mirror electrifiedebikes.com
+css/styles.css        matcher, ride-by, pop-out and launcher styles
+js/config.js          dealer name, lead webhook URL, ride-by timing, stores, store hours / booking slots
+js/landing.js         slideshow, mobile menu, ride-by animation, pop-out, launcher
 js/bikes.js           the bike catalog (edit this to change models, prices and specs)
 js/matcher.js         questions + scoring (no DOM; tested in Node)
 js/illustrations.js   generated SVG bikes and the animated rider
@@ -55,8 +69,9 @@ tests/                node --test tests/*.test.js
   that accepts a JSON POST (a Zapier/Make webhook, CRM form endpoint or serverless
   function). Until then, leads stay in the visitor's browser (`localStorage`
   key `ebike-leads`) and are logged to the console.
-- **Set store hours.** Bookable days and time slots are in `js/config.js`
-  (`scheduling`). Slots aren't checked against real availability yet. That needs
+- **Store hours.** Bookable times per weekday are in `js/config.js`
+  (`scheduling.hours`), currently matching the posted hours (M-F 10-7, Sat 10-5,
+  Sun 11-5, last ride an hour before close). Slots aren't checked against real availability yet. That needs
   a calendar or booking system behind the webhook.
 - **Photos.** Bikes are drawn as SVG so the POC needs no image assets. Product
   photos can replace them later.
@@ -69,6 +84,7 @@ Lead payload example:
   "phone": "+15555551234",
   "email": "sam@example.com",
   "smsConsent": true,
+  "store": { "id": "st-pete", "name": "St. Petersburg", "address": "3951 Tyrone Blvd N #801, St. Petersburg, FL 33709" },
   "testRide": { "start": "2026-12-03T17:00:00.000Z", "localTime": "Thursday, December 3, 2026 at 12:00 PM", "minutes": 30 },
   "bike": { "id": "velotric-nomad2", "brand": "Velotric", "model": "Nomad 2", "price": 1899 },
   "quizAnswers": { "height": 69, "use": "leisure", "terrain": "hills", "distance": 40, "speed": "fast", "frame": "any", "musts": ["fat"], "budget": 2000 },
@@ -76,6 +92,31 @@ Lead payload example:
   "submittedAt": "2026-12-01T14:05:00.000Z"
 }
 ```
+
+## Landing page
+
+The landing page copies the dealer's homepage for demo purposes, and its images
+are loaded straight from electrifiedebikes.com. Get the dealer's OK before
+sharing it publicly (for example on GitHub Pages). For production, the ride-by,
+pop-out and matcher are meant to be embedded in the real store site rather than
+served alongside a copy of it.
+
+Ride-by timing (start delay, number of passes, speed) is in `js/config.js` under
+`rideBy`. Visitors who have turned on reduced motion skip the animation and see
+the pop-out after two seconds.
+
+## Restoring the original full-screen hero
+
+The first version opened on a full-screen animated scene (sky, hills, road) with
+the call to action in the middle. It is kept, commented out, in three places,
+each marked **V1**:
+
+- `index.html`: the `view-hero` section
+- `css/styles.css`: the "V1 FULL-SCREEN HERO" block at the end
+- `js/app.js`: the V1 hero code near the top
+
+The V1 hero and the ride-by both draw the rider into an element with id `rider`,
+so remove the ride-by block from `index.html` (and `js/landing.js`) when restoring it.
 
 ## Tests
 
