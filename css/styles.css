@@ -180,6 +180,20 @@ body.matcher-open { overflow: hidden; }
 .alt .bike-svg { margin-bottom: 6px; }
 .alt-brand { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
 .alt-price { color: var(--green-dark); font-weight: 800; }
+.alt { position: relative; }
+.alt-badge {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--green); color: #fff; font-size: .72rem; font-weight: 800;
+  letter-spacing: .5px; text-transform: uppercase; padding: 3px 9px; border-radius: 99px;
+}
+.alt.is-top { border-color: rgba(0, 194, 122, .5); }
+.back-to-top {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px;
+  background: rgba(0, 194, 122, .12); color: var(--green-dark);
+  border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 800; text-align: left;
+}
+@media (hover: hover) { .back-to-top:hover { background: rgba(0, 194, 122, .22); } }
+.back-to-top:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
 .scheduler {
   background: var(--navy); color: #fff; border-radius: 24px; padding: 32px;
@@ -363,33 +377,26 @@ body.matcher-open { overflow: hidden; }
 .rideby-rider.braking { animation: brake .35s ease-out; }
 @keyframes brake { 0% { transform: rotate(0); } 40% { transform: rotate(-3deg); } 100% { transform: rotate(0); } }
 
-/* speech bubble with the call to action */
+/* call-to-action button beside the parked rider (no speech bubble) */
 .rideby-bubble {
-  position: absolute; right: 88%; bottom: 62%;
+  position: absolute; right: 92%; bottom: 46%;
   pointer-events: auto;
-  background: #fff; border-radius: 22px; padding: 12px;
-  box-shadow: 0 16px 40px rgba(13, 27, 42, .28);
-  transform-origin: 100% 100%;
+  transform-origin: 100% 50%;
   animation: bubble-in .45s cubic-bezier(.2, 1.4, .4, 1) both;
 }
 .rideby-bubble[hidden] { display: none; }
-.rideby-bubble::after {
-  content: ""; position: absolute; right: -10px; bottom: 14px;
-  border: 12px solid transparent; border-left-color: #fff; border-right: 0;
-  transform: rotate(18deg);
-}
-.rideby-bubble .cta { white-space: nowrap; font-size: clamp(.95rem, 1.3vw, 1.1rem); padding: 14px 22px; animation: pulse 2s ease 1s infinite; }
+.rideby-bubble .cta { white-space: nowrap; font-size: clamp(.95rem, 1.3vw, 1.1rem); padding: 14px 24px; animation: pulse 2s ease 1s infinite; }
 .bubble-close {
-  position: absolute; top: -10px; left: -10px;
-  width: 30px; height: 30px; border-radius: 50%; border: 0;
-  background: var(--navy); color: #fff; font-size: 1.15rem; line-height: 1;
+  position: absolute; top: -11px; left: -11px;
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff;
+  background: var(--navy); color: #fff; font-size: 1.05rem; line-height: 1;
   box-shadow: 0 4px 10px rgba(13, 27, 42, .3);
 }
 .bubble-close:hover { background: var(--navy-2); }
 @keyframes bubble-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
 @media (max-width: 600px) {
   .rideby-rider { width: 138px; }
-  .rideby-bubble { right: 80%; bottom: 72%; padding: 8px; }
+  .rideby-bubble { right: 86%; bottom: 52%; }
   .rideby-bubble .cta { white-space: normal; width: min(200px, calc(100vw - 150px)); font-size: .92rem; padding: 12px 14px; line-height: 1.2; }
 }
 
@@ -429,14 +436,15 @@ body.matcher-open { overflow: hidden; }
 .launcher {
   position: fixed; left: 20px; bottom: 20px; z-index: 94;
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--navy); color: #fff; border: 0; border-radius: 999px;
-  padding: 12px 18px; font-weight: 800; font-size: 1rem;
-  box-shadow: 0 10px 26px rgba(13, 27, 42, .35);
+  background: var(--green); color: #fff; border: 0; border-radius: 999px;
+  padding: 12px 20px; font-weight: 800; font-size: 1rem;
+  box-shadow: 0 10px 24px rgba(0, 158, 99, .35);
+  transition: background .15s, transform .15s, box-shadow .15s;
   animation: rise .4s ease both;
 }
-.launcher span { color: var(--green); }
 .launcher[hidden] { display: none; }
-@media (hover: hover) { .launcher:hover { background: var(--navy-2); transform: translateY(-2px); } }
+@media (hover: hover) { .launcher:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 14px 28px rgba(0, 158, 99, .4); } }
+.launcher:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 @keyframes rise { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: none } }
 @keyframes pulse {
   0%, 100% { box-shadow: 0 10px 24px rgba(0, 158, 99, .35), 0 0 0 0 rgba(0, 194, 122, .5); }

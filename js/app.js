@@ -182,6 +182,7 @@
         <span class="match-badge">${idx === 0 ? `${pct}% match` : "Alternate pick"}</span>
       </div>
       <div class="match-body">
+        ${idx !== 0 ? `<button type="button" class="back-to-top">← Back to your top match: ${state.ranked[0].bike.brand} ${state.ranked[0].bike.model}</button>` : ""}
         <p class="match-brand">${b.brand}</p>
         <h2 class="match-model">${b.model}</h2>
         <p class="match-tag">${b.tagline}</p>
@@ -201,6 +202,11 @@
         <ul class="reasons">${top.reasons.slice(0, 5).map((r) => `<li>${r}</li>`).join("")}</ul>` : ""}
         <button class="cta cta-block book-jump" type="button">Book a free test ride on this bike</button>
       </div>`;
+    const back = $("#match .back-to-top");
+    back && back.addEventListener("click", () => {
+      selectBike(0);
+      $("#match").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     $("#match .book-jump").addEventListener("click", () =>
       $("#sched-mascot").scrollIntoView({ behavior: "smooth", block: "start" }));
 
@@ -209,7 +215,8 @@
       .filter(({ i }) => i !== idx)
       .slice(0, 3);
     $("#alt-list").innerHTML = alts.map(({ r, i }) => `
-      <button class="alt" data-i="${i}">
+      <button class="alt ${i === 0 ? "is-top" : ""}" data-i="${i}">
+        ${i === 0 ? `<span class="alt-badge">Top match</span>` : ""}
         ${bikeSVG(r.bike, { className: "small" })}
         <span class="alt-brand">${r.bike.brand}</span>
         <strong>${r.bike.model}</strong>

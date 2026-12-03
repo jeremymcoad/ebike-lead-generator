@@ -12,12 +12,14 @@ Proof-of-concept lead generator for **Electrified eBikes**.
    Clicking him starts the quiz.
 3. **Parked call to action.** On the third pass he rides in from the left, brakes,
    hops off and stands next to his bike (kickstand down) in the bottom-right
-   corner, with **"Click here to find your perfect ride"** in a speech bubble.
-   If the bubble is dismissed, a small "Find your perfect ride" button stays in
-   the bottom-left corner. The store's own "Book a Test Ride" buttons also open
+   corner, with a green **"Click here to find your perfect ride"** button beside
+   him. If it's dismissed (×), a small green "Find your perfect ride" button
+   stays in the bottom-left corner. The store's own "Book a Test Ride" buttons also open
    the quiz.
 4. **Bike matcher.** Opens full screen in its own style: 8 questions, then a
    matched make and model with specs, a "why it fits you" list and alternates.
+   After switching to an alternate, a "Back to your top match" button (and a
+   "Top match" tag in the alternates list) returns to the original pick.
 5. **Test-ride booking.** Above the scheduler, the same cartoon guy stands by
    his bike with both hands up, saying **"Don't just ride, get ELECTRIFIED!"**
    (the bubble pops when the scheduler scrolls into view). Pick the
@@ -110,7 +112,7 @@ served alongside a copy of it.
 
 Ride-by timing (start delay, crossing speed, when he waves, the park-in) is in
 `js/config.js` under `rideBy`. Visitors who have turned on reduced motion skip
-the riding and see him already parked with the speech bubble.
+the riding and see him already parked with the button beside him.
 
 The earlier pop-out card (V2) that appeared after the passes is kept commented
 out in `index.html` and `js/landing.js`.
